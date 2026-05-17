@@ -13,6 +13,7 @@ export function AuthModal({
   setEmail,
   password,
   setPassword,
+  intentMessage,
   status,
   busy,
   resendBusy,
@@ -30,6 +31,7 @@ export function AuthModal({
   setEmail: (value: string) => void;
   password: string;
   setPassword: (value: string) => void;
+  intentMessage: string;
   status: string;
   busy: boolean;
   resendBusy: boolean;
@@ -110,6 +112,7 @@ export function AuthModal({
           <p className="metaText">{eyebrow}</p>
           <h2>{title}</h2>
         </div>
+        {intentMessage ? <p className="authIntentMessage">{intentMessage}</p> : null}
         {isRegister && (
           <div className="signupIdentityPanel">
             <label>

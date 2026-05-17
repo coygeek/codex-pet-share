@@ -231,6 +231,15 @@
   color: var(--ink);
 }
 
+.authIntentMessage {
+  margin: -10px 0 18px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
 .stackForm {
   display: grid;
   gap: 14px;

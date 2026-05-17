@@ -44,6 +44,7 @@ export function useAuthForms({
   const [password, setPassword] = useState("");
   const [resetToken, setResetToken] = useState("");
   const [authStatus, setAuthStatus] = useState("");
+  const [authIntentMessage, setAuthIntentMessage] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [resendBusy, setResendBusy] = useState(false);
   const [authProviders, setAuthProviders] = useState<AuthProvider[]>([]);
@@ -60,7 +61,8 @@ export function useAuthForms({
     setPassword("");
   }
 
-  function openAuth() {
+  function openAuth(intentMessage = "") {
+    setAuthIntentMessage(intentMessage);
     setAuthStatus("");
     setAuthOpen(true);
     void loadAuthProviders();
@@ -69,6 +71,7 @@ export function useAuthForms({
   function openPasswordReset(token: string) {
     setResetToken(token);
     setAuthMode("reset");
+    setAuthIntentMessage("");
     setAuthStatus("");
     setPassword("");
     setAuthOpen(true);
@@ -77,6 +80,7 @@ export function useAuthForms({
   function closeAuth() {
     if (authBusy) return;
     setAuthOpen(false);
+    setAuthIntentMessage("");
     setAuthStatus("");
     setPassword("");
   }
@@ -184,6 +188,7 @@ export function useAuthForms({
       setEmail("");
       setPassword("");
       setResetToken("");
+      setAuthIntentMessage("");
       setAuthStatus("");
       setAuthOpen(false);
       await onAuthenticated(body.user, body.session);
@@ -343,6 +348,7 @@ export function useAuthForms({
     setPassword,
     authStatus,
     setAuthStatus,
+    authIntentMessage,
     authBusy,
     resendBusy,
     authProviders,

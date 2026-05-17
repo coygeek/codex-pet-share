@@ -156,6 +156,7 @@ function App() {
     setEmail,
     password,
     setPassword,
+    authIntentMessage,
     authStatus,
     setAuthStatus,
     authBusy,
@@ -577,7 +578,7 @@ function App() {
     dialogs: {
       user, contentMode, selectContentMode,
       authOpen, authMode, selectAuthMode, displayName, setDisplayName, email, setEmail, password,
-      setPassword, authStatus, authBusy, resendBusy, authProviders, startOAuth, resendVerification, submitAuth,
+      setPassword, authIntentMessage, authStatus, authBusy, resendBusy, authProviders, startOAuth, resendVerification, submitAuth,
       closeAuth, settingsOpen, settingsDisplayName,
       setSettingsDisplayName, settingsCurrentPassword, setSettingsCurrentPassword, settingsNewPassword,
       setSettingsNewPassword, settingsStatus, settingsBusy, submitSettings, deleteAccount, closeSettings, sharingPet,

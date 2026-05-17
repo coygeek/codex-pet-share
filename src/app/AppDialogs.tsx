@@ -25,6 +25,7 @@ export function AppDialogs({
   setEmail,
   password,
   setPassword,
+  authIntentMessage,
   authStatus,
   authBusy,
   resendBusy,
@@ -115,6 +116,7 @@ export function AppDialogs({
   setEmail: Dispatch<SetStateAction<string>>;
   password: string;
   setPassword: Dispatch<SetStateAction<string>>;
+  authIntentMessage: string;
   authStatus: string;
   authBusy: boolean;
   resendBusy: boolean;
@@ -205,6 +207,7 @@ export function AppDialogs({
           setEmail={setEmail}
           password={password}
           setPassword={setPassword}
+          intentMessage={authIntentMessage}
           status={authStatus}
           busy={authBusy}
           resendBusy={resendBusy}

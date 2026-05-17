@@ -258,7 +258,7 @@ export function PetDetail({
                 Playground
               </button>
             )}
-            {user && onCollect && (
+            {onCollect && (
               <button className="btn btnSm" type="button" onClick={handleCollect}>
                 <Icon name="package" size={13} />
                 Add to collection
